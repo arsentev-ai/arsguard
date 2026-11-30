@@ -165,6 +165,28 @@ None of these datasets were used for training, and texts that also appeared in t
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
+## Hardware requirements
+
+ArsGuard is light. It does not run in the background and takes no memory when nothing is using it: the model is a 1.1 GB file on disk. RAM is used only while your program has the model loaded, and it is freed when the program exits. No GPU is needed, a GPU only makes it faster.
+
+Measured on CPU only (4 threads of a server AMD EPYC, PyTorch CPU build, default settings). A modern laptop is usually faster.
+
+| Case | Time | RAM |
+|---|---|---|
+| Python with PyTorch loaded | - | 0.2 GB |
+| Model loaded, idle | - | about 1.0 GB |
+| Loading the model (once per process) | 2-11 s | peak 1.6 GB |
+| Short message (one sentence) | 0.2 s | about 1.0 GB |
+| Email, about 400 words | 1.8 s | peak 1.3 GB |
+| Long web page, about 3,200 words (512-token windows) | 9.6 s | peak 2.1 GB |
+| 32 emails in one batch | 60 s in total | peak 2.7 GB |
+
+- **Disk and RAM:** the model takes 1.1 GB and the Python packages (PyTorch CPU, transformers) about 1.2 GB. 4 GB of RAM on the machine is enough, 8 GB is comfortable.
+- **Occasional checks:** the command-line tool loads the model, checks and exits, so nothing stays in memory.
+- **Agent checking every email or page:** keep one process with the model loaded (about 1 GB) and send texts to it. After each job memory goes back to about 1.0 GB while the model stays loaded.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
+
 ## Limitations
 
 * Texts that *discuss* prompt injection, such as security articles, policies and warnings, are often flagged as injections. For an agent this is a cautious failure mode, but expect it if your agent reads security content.
