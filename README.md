@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="ArsGuard by Evgenii Arsentev — open-source prompt-injection detector for AI agents in English, Spanish and Russian" src="assets/banner-light.svg" width="100%">
-  </picture>
+  <img alt="ArsGuard by Evgenii Arsentev — open-source prompt-injection detector for AI agents in English, Spanish and Russian" src="assets/banner.jpg" width="100%">
 </p>
 
 <p align="center">
