@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use ArsGuard, please cite it as below."
+type: software
+title: "ArsGuard: an open-source multilingual prompt-injection detector for AI agents"
+abstract: "ArsGuard is an open-source neural network by Evgenii Arsentev that detects prompt injections — hidden instructions aimed at AI agents — in Russian, Spanish and English text, so that agents reading emails, web pages, documents or tool outputs are not hijacked. It is a fine-tuned mDeBERTa-v3-base classifier trained on 241,162 examples, including 38k native Russian, Spanish and English attacks with paired benign texts, selected by exam rounds on held-out external datasets."
+authors:
+  - family-names: Arsentev
+    given-names: Evgenii
+    orcid: "https://orcid.org/0000-0002-9120-7298"
+    website: "https://arsentev.ai"
+version: "1.0.0"
+date-released: "2026-11-30"
+license: MIT
+repository-code: "https://github.com/arsentev-ai/arsguard"
+url: "https://huggingface.co/arsentev-ai/arsguard"
+keywords:
+  - prompt injection
+  - indirect prompt injection
+  - AI agents
+  - AI security
+  - LLM security
+  - text classification
+  - mDeBERTa
+  - Russian
+  - Spanish
+  - multilingual
