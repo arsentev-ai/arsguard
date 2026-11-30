@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arsguard"
+version = "1.0.0"
+description = "ArsGuard by Evgenii Arsentev: open-source prompt-injection detector for AI agents (English, Spanish, Russian)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Evgenii Arsentev"}]
+requires-python = ">=3.9"
+dependencies = ["transformers>=4.40", "torch", "sentencepiece", "protobuf"]
+keywords = ["prompt injection", "AI security", "LLM security", "AI agents", "guardrails", "multilingual"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Natural Language :: English",
+  "Natural Language :: Spanish",
+  "Natural Language :: Russian",
+]
+
+[project.urls]
+Homepage = "https://github.com/arsentev-ai/arsguard"
+Model = "https://huggingface.co/arsentev-ai/arsguard"
+Dataset = "https://huggingface.co/datasets/arsentev-ai/arsguard-injections"
+DOI = "https://doi.org/10.5281/zenodo.24682051"
+Author = "https://arsentev.ai"
+
+[project.scripts]
+arsguard = "arsguard.__main__:main"
+
+[tool.setuptools]
+packages = ["arsguard"]

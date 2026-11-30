@@ -20,7 +20,7 @@ a = ap.parse_args()
 rows = load_dataset("arsentev-ai/arsguard-injections", split=a.split)
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 tok = AutoTokenizer.from_pretrained(a.model)
-model = AutoModelForSequenceClassification.from_pretrained(a.model, torch_dtype=torch.float32).to(dev).eval()
+model = AutoModelForSequenceClassification.from_pretrained(a.model).to(dev).eval()
 pos = {v.upper(): k for k, v in model.config.id2label.items()}["INJECTION"]
 
 texts = rows["text"]
@@ -33,7 +33,7 @@ with torch.no_grad():
         p[idx] = torch.softmax(model(**b).logits.float(), -1)[:, pos].cpu().numpy()
 
 y_all, lang = np.array(rows["label"]), np.array(rows["lang"])
-for lg in ("ru", "es", "en", "all"):
+for lg in ("en", "es", "ru", "all"):
     m = np.ones(len(y_all), bool) if lg == "all" else lang == lg
     y, s = y_all[m], p[m]
     print(f"{lg:4} n={m.sum():5}  AUC {roc_auc_score(y, s):.3f}  attacks caught {(s[y == 1] >= a.threshold).mean():.1%}  "
