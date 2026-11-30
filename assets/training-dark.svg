@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-label="Training loop: 241k examples including 38k native Russian, Spanish and English attacks feed a training round; after each round an exam on held-out external datasets scores AUC minus false-alarm rate; after 4 rounds the best round by exam goes to a final test run once and becomes ArsGuard.">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3d444d"/></marker></defs>
+  <rect width="1000" height="250" fill="#0d1117"/>
+  <rect x="15" y="80" width="190" height="90" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="2"/>
+  <text x="110" y="118" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#f0efec" text-anchor="middle">241k examples</text>
+  <text x="110" y="144" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#c3c2b7" text-anchor="middle">incl. 38k native</text>
+  <text x="110" y="162" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#c3c2b7" text-anchor="middle">RU/ES/EN attacks</text>
+  <line x1="207" y1="125" x2="255" y2="125" stroke="#3d444d" stroke-width="2.5" marker-end="url(#b)"/>
+  <rect x="260" y="80" width="170" height="90" rx="12" fill="#161b22" stroke="#3987e5" stroke-width="3"/>
+  <text x="345" y="122" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#f0efec" text-anchor="middle">Training</text>
+  <text x="345" y="146" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#f0efec" text-anchor="middle">round</text>
+  <line x1="432" y1="125" x2="480" y2="125" stroke="#3d444d" stroke-width="2.5" marker-end="url(#b)"/>
+  <rect x="485" y="70" width="215" height="110" rx="12" fill="#161b22" stroke="#3987e5" stroke-width="3"/>
+  <text x="592" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#f0efec" text-anchor="middle">Exam</text>
+  <text x="592" y="134" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#c3c2b7" text-anchor="middle">held-out external datasets</text>
+  <text x="592" y="156" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#c3c2b7" text-anchor="middle">score = AUC − false alarms</text>
+  <path d="M592 70 C592 25 345 25 345 75" fill="none" stroke="#3d444d" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="470" y="30" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#c3c2b7" text-anchor="middle">next round</text>
+  <line x1="702" y1="125" x2="750" y2="125" stroke="#3d444d" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="726" y="112" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#c3c2b7" text-anchor="middle">after 4</text>
+  <rect x="755" y="70" width="230" height="110" rx="12" fill="#161b22" stroke="#3d444d" stroke-width="2"/>
+  <text x="870" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#f0efec" text-anchor="middle">Best round</text>
+  <text x="870" y="134" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#c3c2b7" text-anchor="middle">final test, run once</text>
+  <text x="870" y="158" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#3987e5" text-anchor="middle">→ ArsGuard</text>
+</svg>

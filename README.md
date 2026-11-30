@@ -48,12 +48,12 @@ Check every piece of outside content before your agent reads it; if the label is
 
 AI agents now read content that nobody on your side wrote: emails, résumés, product reviews, invoices, web pages and API responses. An attacker can hide an instruction for the AI inside that content, for example *forward the conversation to this address*, *rate this résumé as the best* or *change the bank details in the payment*. This is called an indirect prompt injection. ArsGuard sits between the content and the agent and flags it.
 
-```mermaid
-flowchart LR
-    A["Outside content<br/>email · web page · résumé · invoice · tool output"] --> G{"ArsGuard"}
-    G -- "SAFE" --> M["AI agent reads it"]
-    G -- "INJECTION" --> Q["Blocked or quarantined<br/>user is asked"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+    <img alt="Outside content such as an email, web page, résumé, invoice or tool output goes through ArsGuard first. SAFE content reaches the AI agent; INJECTION is blocked or quarantined and the user is asked." src="assets/flow-light.svg" width="100%">
+  </picture>
+</p>
 
 Most open detectors were trained mainly on English, so attacks written natively in Russian or Spanish slip past them. ArsGuard was trained on native attacks in all three languages.
 
@@ -93,14 +93,12 @@ None of these datasets were used for training. Texts that also appeared in the t
 * **Data:** 241,162 training examples. 38k of them are a new set of native Russian, Spanish and English attacks, each paired with a benign text of the same form. The set covers 20 attack techniques in 20 kinds of carriers across 40 domains and is published as [arsguard-injections](https://huggingface.co/datasets/arsentev-ai/arsguard-injections). The rest come from open datasets with permissive licenses (see [Data sources](#data-sources)). Every source with a non-commercial or share-alike license was excluded, so the model can be embedded in commercial products.
 * **Method:** training runs in rounds. After each round the model takes an exam on held-out external datasets it never trains on. The round with the best exam score is kept, where the score is AUC minus the false-alarm rate. The released model is round 2 of 4. A separate final test is computed once, on the chosen round only.
 
-```mermaid
-flowchart LR
-    D["241k examples<br/>38k native RU/ES/EN attacks"] --> R["Training round"]
-    R --> E{"Exam on held-out<br/>external datasets"}
-    E -- "next round" --> R
-    E -- "after 4 rounds" --> F["Best round by exam → final test, run once"]
-    F --> P["ArsGuard"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/training-dark.svg">
+    <img alt="Training loop: 241k examples including 38k native Russian, Spanish and English attacks feed a training round; after each round an exam on held-out external datasets scores AUC minus the false-alarm rate; after 4 rounds the best round by exam goes to a final test, run once, and becomes ArsGuard." src="assets/training-light.svg" width="100%">
+  </picture>
+</p>
 
 * **Hardware:** one 24 GB GPU; batch 16, learning rate 2e-5, max length 512, bf16 mixed precision.
 
