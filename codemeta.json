@@ -10,8 +10,21 @@
   "codeRepository": "https://github.com/arsentev-ai/arsguard",
   "url": "https://huggingface.co/arsentev-ai/arsguard",
   "programmingLanguage": "Python",
-  "softwareRequirements": ["transformers", "torch"],
-  "keywords": ["prompt injection", "indirect prompt injection", "AI agents", "AI security", "LLM security", "text classification", "Russian", "Spanish", "multilingual"],
+  "softwareRequirements": [
+    "transformers",
+    "torch"
+  ],
+  "keywords": [
+    "prompt injection",
+    "indirect prompt injection",
+    "AI agents",
+    "AI security",
+    "LLM security",
+    "text classification",
+    "Russian",
+    "Spanish",
+    "multilingual"
+  ],
   "author": [
     {
       "@type": "Person",
@@ -20,7 +33,12 @@
       "familyName": "Arsentev",
       "alternateName": "Евгений Арсентьев",
       "url": "https://arsentev.ai",
-      "sameAs": ["https://www.wikidata.org/wiki/Q141398931", "https://github.com/arsentev-ai", "https://huggingface.co/arsentev-ai"]
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141398931",
+        "https://github.com/arsentev-ai",
+        "https://huggingface.co/arsentev-ai"
+      ]
     }
-  ]
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.24682051"
 }

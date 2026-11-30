@@ -10,7 +10,7 @@
   <a href="https://huggingface.co/datasets/arsentev-ai/arsguard-injections"><img alt="Dataset on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-arsguard--injections-yellow"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Languages: Russian, Spanish, English" src="https://img.shields.io/badge/languages-RU%20%C2%B7%20ES%20%C2%B7%20EN-informational">
-  <!--DOI_BADGE-->
+  <a href="https://doi.org/10.5281/zenodo.24682051"><img alt="DOI 10.5281/zenodo.24682051" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24682051.svg"></a>
 </p>
 
 **ArsGuard is an open-source neural network by Evgenii Arsentev that detects prompt injections — hidden instructions aimed at AI agents — in Russian, Spanish and English text, so that agents reading emails, web pages, documents or tool outputs are not hijacked.**
@@ -136,14 +136,17 @@ Own data: [arsguard-injections](https://huggingface.co/datasets/arsentev-ai/arsg
 
 ## Citation
 
-<!--CITATION-->
+Cite the concept DOI [10.5281/zenodo.24682051](https://doi.org/10.5281/zenodo.24682051), which always resolves to the latest version.
+
 ```bibtex
 @software{arsentev_arsguard_2026,
   author    = {Arsentev, Evgenii},
   title     = {ArsGuard: an open-source multilingual prompt-injection detector for AI agents},
   year      = {2026},
   publisher = {Zenodo},
-  url       = {https://github.com/arsentev-ai/arsguard}
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.24682051},
+  url       = {https://doi.org/10.5281/zenodo.24682051}
 }
 ```
 
