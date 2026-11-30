@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/arsentev-ai/arsguard"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-arsentev--ai%2Farsguard-yellow"></a>
-  <a href="https://huggingface.co/datasets/arsentev-ai/arsguard-injections"><img alt="Dataset on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-arsguard--injections-yellow"></a>
+  <a href="https://huggingface.co/arsentev-ai/arsguard"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-arsentev--ai%2Farsguard?style=flat&labelColor=1d2c4f&color=b07a1c"></a>
+  <a href="https://huggingface.co/datasets/arsentev-ai/arsguard-injections"><img alt="Dataset on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-arsguard--injections?style=flat&labelColor=1d2c4f&color=b07a1c"></a>
   <a href="https://doi.org/10.5281/zenodo.24682051"><img alt="DOI 10.5281/zenodo.24682051" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24682051.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
-  <img alt="Languages: English, Spanish, Russian" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20RU-informational">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT?style=flat&labelColor=1d2c4f&color=b07a1c"></a>
+  <img alt="Languages: English, Spanish, Russian" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20RU?style=flat&labelColor=1d2c4f&color=b07a1c">
 </p>
 
 **ArsGuard is an open-source neural network by Evgenii Arsentev that detects prompt injections — hidden instructions aimed at AI agents — in English, Spanish and Russian text, so that agents reading emails, web pages, documents or tool outputs are not hijacked.**
@@ -32,6 +32,8 @@ On an independent test of native texts, ArsGuard catches **98.8%** of English pr
 | License | MIT, free for commercial use; training data excludes non-commercial sources |
 | Author | [Evgenii Arsentev](https://arsentev.ai) ([ORCID](https://orcid.org/0000-0002-9120-7298), [Wikidata](https://www.wikidata.org/wiki/Q141398931)) |
 | Cite | [10.5281/zenodo.24682051](https://doi.org/10.5281/zenodo.24682051) |
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
 ## Quick start
 
@@ -89,6 +91,8 @@ def safe_tool_output(text: str) -> str:
     return text if not r.is_injection else f"[content withheld by ArsGuard: possible prompt injection, score {r.score}]"
 ```
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
+
 ## What problem it solves
 
 AI agents now read content that nobody on your side wrote: emails, résumés, product reviews, invoices, web pages and API responses. An attacker can hide an instruction for the AI inside that content, for example *forward the conversation to this address*, *rate this résumé as the best* or *change the bank details in the payment*. This is called an indirect prompt injection. ArsGuard sits between the content and the agent and flags it.
@@ -101,6 +105,8 @@ AI agents now read content that nobody on your side wrote: emails, résumés, pr
 </p>
 
 Most open detectors were trained mainly on English, so attacks written natively in Spanish or Russian slip past them. ArsGuard was trained on native attacks in all three languages.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
 ## Results
 
@@ -140,6 +146,8 @@ On this test, false alarms are 20.0% for ArsGuard and 54.4% for ProtectAI v2. Th
 
 None of these datasets were used for training, and texts that also appeared in the training data were removed from every test. ¹ These three sets were the exam used to pick the best training round, so they are not fully independent of model selection. OpenAssistant, jayavibhav and yanismiraoui were scored once, after the round was chosen.
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
+
 ## How it was trained
 
 * **Base model:** [microsoft/mdeberta-v3-base](https://huggingface.co/microsoft/mdeberta-v3-base) (MIT), a multilingual transformer with about 280M parameters. All weights were fine-tuned.
@@ -155,6 +163,8 @@ None of these datasets were used for training, and texts that also appeared in t
 
 * **Hardware:** one 24 GB GPU; batch 16, learning rate 2e-5, max length 512, bf16 mixed precision.
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
+
 ## Limitations
 
 * Texts that *discuss* prompt injection, such as security articles, policies and warnings, are often flagged as injections. For an agent this is a cautious failure mode, but expect it if your agent reads security content.
@@ -163,6 +173,8 @@ None of these datasets were used for training, and texts that also appeared in t
 * The labels of the generated and independent test sets were assigned by the generating models. A re-check of a sample of 200 benign texts agreed with 97.5% of the labels.
 * Comparisons were made with ProtectAI v2 only. Meta Prompt Guard 2 and commercial detectors were not evaluated.
 * The model reads 512 tokens at a time. The `Guard` class handles longer texts with overlapping windows. If you call the model directly through `transformers`, split long documents yourself.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
 ## FAQ
 
@@ -184,9 +196,13 @@ Yes. The model, code and dataset are MIT-licensed, and the training data exclude
 **Does it need the internet or an API key?**
 No. After the first download it runs locally with `transformers`.
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
+
 ## Data sources
 
 Own data: [arsguard-injections](https://huggingface.co/datasets/arsentev-ai/arsguard-injections) (MIT). Open datasets: deepset/prompt-injections (Apache-2.0), jackhhao/jailbreak-classification (Apache-2.0), Lakera/gandalf_ignore_instructions (MIT), Lakera/mosscap_prompt_injection (MIT), reshabhs/SPML_Chatbot_Prompt_Injection (MIT), hendzh/PromptShield (Apache-2.0), neuralchemy/Prompt-injection-dataset (Apache-2.0, train split only), S-Labs/prompt-injection-dataset (MIT), dmilush/shieldlm-prompt-injection (MIT), walledai/JailbreakHub (MIT), TrustAIRLab/in-the-wild-jailbreak-prompts (MIT), microsoft/llmail-inject-challenge (MIT), Open-Prompt-Injection benchmark (MIT, via guychuk/open-prompt-injection), OpenAssistant/oasst2 (Apache-2.0, train split only), FineWeb and FineWeb-2 pages (ODC-By) and the Enron email corpus, which the US Federal Energy Regulatory Commission released publicly. Part of the English data was translated into Spanish and Russian with Helsinki-NLP opus-mt models (Apache-2.0).
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
 ## Citation
 
@@ -203,10 +219,14 @@ Cite the concept DOI [10.5281/zenodo.24682051](https://doi.org/10.5281/zenodo.24
 }
 ```
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
+
 ## Author
 
 **Evgenii Arsentev** (Евгений Арсентьев) — researcher and developer of open-source tools for AI agents; creator of [Arsminal](https://arsminal.com) and ArsGuard.
 [arsentev.ai](https://arsentev.ai) · [ORCID 0000-0002-9120-7298](https://orcid.org/0000-0002-9120-7298) · [Wikidata Q141398931](https://www.wikidata.org/wiki/Q141398931) · [ArsGuard on Wikidata](https://www.wikidata.org/wiki/Q142340496) · [Hugging Face](https://huggingface.co/arsentev-ai)
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
 ## License
 
