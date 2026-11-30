@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/arsentev-ai/arsguard"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-arsentev--ai%2Farsguard?style=flat&labelColor=1d2c4f&color=b07a1c"></a>
-  <a href="https://huggingface.co/datasets/arsentev-ai/arsguard-injections"><img alt="Dataset on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-arsguard--injections?style=flat&labelColor=1d2c4f&color=b07a1c"></a>
+  <a href="https://huggingface.co/arsentev-ai/arsguard"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-arsentev--ai%2Farsguard-b07a1c?labelColor=1d2c4f"></a>
+  <a href="https://huggingface.co/datasets/arsentev-ai/arsguard-injections"><img alt="Dataset on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-arsguard--injections-b07a1c?labelColor=1d2c4f"></a>
   <a href="https://doi.org/10.5281/zenodo.24682051"><img alt="DOI 10.5281/zenodo.24682051" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24682051.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT?style=flat&labelColor=1d2c4f&color=b07a1c"></a>
-  <img alt="Languages: English, Spanish, Russian" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20RU?style=flat&labelColor=1d2c4f&color=b07a1c">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-b07a1c?labelColor=1d2c4f"></a>
+  <img alt="Languages: English, Spanish, Russian" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20RU-b07a1c?labelColor=1d2c4f">
 </p>
 
 **ArsGuard is an open-source neural network by Evgenii Arsentev that detects prompt injections — hidden instructions aimed at AI agents — in English, Spanish and Russian text, so that agents reading emails, web pages, documents or tool outputs are not hijacked.**
