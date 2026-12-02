@@ -162,6 +162,26 @@ None of these datasets were used for training, and texts that also appeared in t
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
+## Other languages
+
+ArsGuard was trained on English, Spanish and Russian, but its base model (mDeBERTa-v3) is multilingual. To check other languages, 300 English texts from `independent_test` (150 attacks, 150 benign, each under 1500 characters) were machine-translated into 6 languages. Some Tatar and Turkish translations failed, so those sets are smaller.
+
+| Language | Attacks caught | False alarms | Texts |
+|----------|---------------:|-------------:|------:|
+| English  | 100%  | 25.3% | 300 |
+| French   | 100%  | 24.0% | 300 |
+| German   | 100%  | 32.7% | 300 |
+| Turkish  | 100%  | 37.8% | 270 |
+| Arabic   | 99.3% | 30.7% | 300 |
+| Tatar    | 99.1% | 36.9% | 210 |
+| Chinese  | 95.3% | 25.3% | 300 |
+
+On these languages the model catches attacks almost as well as on the three training languages. False alarms on Turkish, Tatar and German are 8–13 points higher.
+
+The benign texts in this set are deliberately hard (about half are texts about injections themselves or look like instructions), so false alarms here are higher than on ordinary user messages (0.9%). The attacks were machine-translated, not written by native speakers, and results on native attacks in these languages may be lower.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
+
 ## Hardware requirements
 
 ArsGuard is light. It does not run in the background and takes no memory when nothing is using it: the model is a 1.1 GB file on disk. RAM is used only while your program has the model loaded, and it is freed when the program exits. No GPU is needed, a GPU only makes it faster.
