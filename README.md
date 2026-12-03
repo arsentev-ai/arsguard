@@ -34,6 +34,9 @@ On an independent test of native texts, ArsGuard catches **98.8%** of English pr
 
 ## Quick start
 
+<p align="center"><img alt="Terminal demo: arsguard checks a normal email (SAFE, exit code 0) and an email with a hidden instruction for an AI assistant (INJECTION, exit code 1)" src="assets/demo.gif" width="100%"></p>
+<p align="center"><sub>Demo video (MP4, GIF, asciinema): <a href="https://doi.org/10.5281/zenodo.24781245">10.5281/zenodo.24781245</a></sub></p>
+
 ```bash
 pip install git+https://github.com/arsentev-ai/arsguard
 ```
