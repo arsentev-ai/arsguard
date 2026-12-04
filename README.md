@@ -105,6 +105,8 @@ ArsGuard also runs as a [Model Context Protocol](https://modelcontextprotocol.io
 
 Claude Code: `claude mcp add arsguard -- uvx arsguard mcp`. Docker: `docker build -t arsguard . && docker run -i --rm -v hf:/root/.cache/huggingface arsguard`.
 
+[![arsguard MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/arsentev-ai/arsguard/badges/score.svg)](https://glama.ai/mcp/servers/arsentev-ai/arsguard)
+
 <!-- mcp-name: ai.arsentev/arsguard -->
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
