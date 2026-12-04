@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arsguard"
-version = "1.0.0"
+version = "1.1.0"
 description = "ArsGuard by Evgenii Arsentev: open-source prompt-injection detector for AI agents (English, Spanish, Russian)"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Evgenii Arsentev"}]
 requires-python = ">=3.9"
 dependencies = ["transformers>=4.40", "torch", "sentencepiece", "protobuf"]
-keywords = ["prompt injection", "AI security", "LLM security", "AI agents", "guardrails", "multilingual"]
+keywords = ["prompt injection", "mcp", "model-context-protocol", "AI security", "LLM security", "AI agents", "guardrails", "multilingual"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
@@ -31,6 +31,7 @@ Author = "https://arsentev.ai"
 
 [project.scripts]
 arsguard = "arsguard.__main__:main"
+arsguard-mcp = "arsguard.mcp_server:main"
 
 [tool.setuptools]
 packages = ["arsguard"]

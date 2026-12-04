@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.arsentev/arsguard",
+  "title": "ArsGuard",
+  "description": "Detect prompt injections in emails, web pages and tool outputs before your agent acts (EN, ES, RU).",
+  "version": "1.1.0",
+  "websiteUrl": "https://arsentev.ai",
+  "repository": {
+    "url": "https://github.com/arsentev-ai/arsguard",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "arsguard",
+      "version": "1.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

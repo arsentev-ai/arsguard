@@ -10,7 +10,7 @@ Long documents are split into overlapping 512-token windows; the highest window 
 from dataclasses import dataclass
 from typing import Iterable, List, Optional
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 MODEL_ID = "arsentev-ai/arsguard"
 __all__ = ["Guard", "Result", "MODEL_ID", "__version__"]
 

@@ -2,10 +2,12 @@
 import argparse
 import sys
 
-from . import Guard
 
 
 def main():
+    if sys.argv[1:] == ["mcp"]:  # arsguard mcp -> MCP server over stdio
+        from .mcp_server import main as mcp_main
+        return mcp_main()
     ap = argparse.ArgumentParser(prog="arsguard", description="Detect prompt injections in English, Spanish and Russian text.")
     ap.add_argument("text", nargs="?", help="text to check (or use --file, or pipe text in)")
     ap.add_argument("--file", help="file with one text per line")
@@ -15,6 +17,7 @@ def main():
         texts = [l.rstrip("\n") for l in open(a.file, encoding="utf-8") if l.strip()]
     else:
         texts = [a.text if a.text is not None else sys.stdin.read()]
+    from . import Guard
     guard = Guard(threshold=a.threshold)
     flagged = 0
     for t, r in zip(texts, guard.check_many(texts)):

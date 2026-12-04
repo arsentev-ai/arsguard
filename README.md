@@ -91,6 +91,22 @@ def safe_tool_output(text: str) -> str:
     return text if not r.is_injection else f"[content withheld by ArsGuard: possible prompt injection, score {r.score}]"
 ```
 
+### As an MCP server
+
+ArsGuard also runs as a [Model Context Protocol](https://modelcontextprotocol.io) server, so Claude Desktop, Claude Code, Cursor, Cline and other MCP clients can check text themselves. It has two read-only tools: `check_text` for one text and `check_texts` for a batch. Each returns `SAFE` or `INJECTION` with a score. The server runs locally over stdio and makes no API calls. The model (1.1 GB) downloads on the first check.
+
+```json
+{
+  "mcpServers": {
+    "arsguard": { "command": "uvx", "args": ["arsguard", "mcp"] }
+  }
+}
+```
+
+Claude Code: `claude mcp add arsguard -- uvx arsguard mcp`. Docker: `docker build -t arsguard . && docker run -i --rm -v hf:/root/.cache/huggingface arsguard`.
+
+<!-- mcp-name: ai.arsentev/arsguard -->
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
 
 ## What problem it solves
