@@ -291,7 +291,6 @@ Cite the concept DOI [10.5281/zenodo.24682051](https://doi.org/10.5281/zenodo.24
 ## Featured on
 
 <p align="center">
-<a href="https://dang.ai" target="_blank" rel="dofollow noopener"><img src="https://assets.dang.ai/badges/dang-verified-dark.png" alt="Verified on DANG!" width="260" height="94"></a>
 <a href="https://aiagentsdirectory.com/agent/arsguard" target="_blank" rel="noopener" title="Discover ArsGuard on AI Agents Directory"><img src="https://aiagentsdirectory.com/featured-badge.svg?v=2024" alt="ArsGuard - Featured on AI Agents Directory" width="200" height="50"></a>
 <a href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="200" height="54"></a>
 <a href="https://tools.launchllama.co/products/arsguard" target="_blank" rel="noopener noreferrer"><img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Launch Llama Tools" width="200" height="52"></a>
