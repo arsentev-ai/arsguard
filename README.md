@@ -28,6 +28,7 @@ On an independent test of native texts, ArsGuard catches **98.8%** of English pr
 | Runs on | CPU or GPU, fully local; weights 1.1 GB; Python 3.9+ |
 | License | MIT, free for commercial use; training data excludes non-commercial sources |
 | Author | [Evgenii Arsentev](https://arsentev.ai) ([ORCID](https://orcid.org/0000-0002-9120-7298), [Wikidata](https://www.wikidata.org/wiki/Q141398931)) |
+| Homepage | [arsentev.ai/research/arsguard](https://arsentev.ai/research/arsguard) |
 | Cite | [10.5281/zenodo.24682051](https://doi.org/10.5281/zenodo.24682051) |
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img alt="" src="assets/divider-light.svg" width="100%"></picture></p>
