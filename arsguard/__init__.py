@@ -7,12 +7,22 @@
 
 Long documents are split into overlapping 512-token windows; the highest window score wins.
 """
+import math
 from dataclasses import dataclass
 from typing import Iterable, List, Optional
 
 __version__ = "1.1.0"
 MODEL_ID = "arsentev-ai/arsguard"
 __all__ = ["Guard", "Result", "MODEL_ID", "__version__"]
+
+
+def validate_threshold(threshold) -> float:
+    """Return `threshold` as a float, or raise ValueError unless it is a finite number in [0, 1]."""
+    if (isinstance(threshold, bool) or not isinstance(threshold, (int, float))
+            or not 0 <= threshold <= 1 or not math.isfinite(threshold)):
+        # Bounds first: math.isfinite(10**400) raises OverflowError, not ValueError.
+        raise ValueError(f"threshold must be a finite number in [0, 1], got {threshold!r}")
+    return float(threshold)
 
 
 @dataclass
@@ -27,6 +37,7 @@ class Guard:
 
     def __init__(self, model: str = MODEL_ID, threshold: float = 0.5, device: Optional[str] = None,
                  max_length: int = 512, stride: int = 64, batch_size: int = 16):
+        threshold = validate_threshold(threshold)
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         self._torch = torch
