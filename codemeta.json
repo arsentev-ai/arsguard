@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "ArsGuard",
   "description": "ArsGuard is an open-source neural network by Evgenii Arsentev that detects prompt injections — hidden instructions aimed at AI agents — in English, Spanish and Russian text, so that agents reading emails, web pages, documents or tool outputs are not hijacked.",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "dateCreated": "2026-11-27",
   "datePublished": "2026-11-30",
   "license": "https://spdx.org/licenses/MIT",

@@ -1,0 +1,67 @@
+name: Independent reproduction / eval report
+description: You ran ArsGuard (or reproduced our numbers) on a test set. Good and bad results are both welcome.
+title: "[Eval] "
+labels: ["eval-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Reports are linked in the README under "Independent results" as submitted, unedited, including results where ArsGuard does worse. Do not paste private or personal data; aggregate numbers are enough.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What did you run?
+      options:
+        - Reproduction of the README numbers (python evaluate.py)
+        - Public benchmark
+        - My own or production data
+        - Side-by-side with another detector
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Data
+      description: Dataset name and split (with a link or revision), or a short description of your own data. Number of texts, share of attacks, languages.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command or code you ran, including threshold and --windows if used.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The printed metrics (AUC, attacks caught, false alarms, caught at 1% / 5% false alarms). Include other detectors if you compared.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: arsguard version, model revision (Hugging Face commit), Python, torch and transformers versions, CPU or GPU
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that helps interpret the result (how labels were made, what counts as an attack in your data, typical false alarms or misses).
+  - type: input
+    id: link
+    attributes:
+      label: Link to your write-up or code (optional)
+  - type: checkboxes
+    id: publish
+    attributes:
+      label: Publishing
+      options:
+        - label: The result may be listed in the README with my name or handle and this link.
+          required: true

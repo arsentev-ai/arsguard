@@ -1,0 +1,14 @@
+# Exact versions used to reproduce the published numbers (python evaluate.py), Python 3.14, CPU.
+# CPU-only torch: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# Then: pip install -r requirements.txt
+arsguard==1.1.0
+torch==2.15.0
+transformers==5.27.1
+tokenizers==0.23.3
+sentencepiece==0.2.3
+protobuf==7.37.0
+safetensors==0.8.0
+huggingface_hub==2.7.0
+datasets==5.2.0
+scikit-learn==1.10.0
+numpy==2.5.5
