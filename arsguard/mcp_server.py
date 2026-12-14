@@ -11,7 +11,7 @@ The model is downloaded from Hugging Face on the first tool call, so the server 
 import json
 import sys
 
-from . import __version__
+from . import __version__, validate_threshold
 
 PROTOCOL = "2025-06-18"
 _guard = None
@@ -58,7 +58,7 @@ def _results(texts, threshold):
 
 
 def _call(name, args):
-    threshold = float(args.get("threshold", 0.5))
+    threshold = validate_threshold(args.get("threshold", 0.5))
     if name == "check_text":
         text = args.get("text")
         if not isinstance(text, str):
